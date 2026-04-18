@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint . --ignore-pattern .test-dist",
+    "test": "tsc --outDir /tmp/shelfshock-ai-test-dist --module nodenext --moduleResolution nodenext --noEmit false lib/analysis/shared.ts lib/analysis/engine.ts lib/analysis/engine.test.mts && node --experimental-specifier-resolution=node --test /tmp/shelfshock-ai-test-dist/engine.test.mjs"
   },
   "dependencies": {
     "next": "16.2.4",
